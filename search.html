@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>البحث عن زبون</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <h1>Customer Management System</h1>
+
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            الرئيسية
+        </a>
+
+        <a href="add.html">
+            إضافة زبون
+        </a>
+
+        <a href="search.html"
+           class="active">
+            البحث
+        </a>
+
+        <a href="edit.html">
+            التعديل
+        </a>
+
+        <a href="customers.html">
+            كل العملاء
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="page">
+
+    <div class="form-card">
+
+        <h2>
+            البحث عن زبون
+        </h2>
+
+
+        <div class="input-group">
+
+            <label>
+                اكتب اسم الزبون
+            </label>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="اسم الزبون">
+
+        </div>
+
+
+        <button id="searchBtn">
+            بحث
+        </button>
+
+
+        <div id="searchResult">
+        </div>
+
+    </div>
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

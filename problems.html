@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مشاكل العملاء</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <h1>Customer Management System</h1>
+    </div>
+
+    <nav>
+
+        <a href="index.html">الرئيسية</a>
+
+        <a href="add.html">إضافة زبون</a>
+
+        <a href="search.html">البحث</a>
+
+        <a href="edit.html">التعديل</a>
+
+        <a href="customers.html">كل العملاء</a>
+
+        <a href="problems.html" class="active">مشاكل العملاء</a>
+
+    </nav>
+
+</header>
+
+
+<main class="page">
+
+    <div class="form-card">
+
+        <h2>تسجيل مشكلة عميل</h2>
+
+        <!-- البحث عن العميل -->
+
+        <div class="input-group">
+
+            <label for="problemCustomerSearch">
+                اسم الزبون
+            </label>
+
+            <input
+                type="text"
+                id="problemCustomerSearch"
+                placeholder="اكتب اسم الزبون">
+
+        </div>
+
+        <button
+            type="button"
+            id="findProblemCustomer">
+
+            البحث عن الزبون
+
+        </button>
+
+
+        <!-- معلومات العميل -->
+
+        <div
+            id="problemCustomerInfo"
+            class="problem-customer-info"
+            style="display:none;">
+
+            <h3 id="problemCustomerName"></h3>
+
+            <p>
+                عدد الخطوط:
+                <strong id="problemCustomerLines"></strong>
+            </p>
+
+        </div>
+
+
+        <!-- نموذج المشكلة -->
+
+        <form
+            id="problemForm"
+            style="display:none;">
+
+            <div class="input-group">
+
+                <label for="problemPhone">
+                    الشريحة التي فيها المشكلة
+                </label>
+
+                <select id="problemPhone" required>
+
+                    <option value="">
+                        اختر رقم الخط
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="problemType">
+                    نوع المشكلة
+                </label>
+
+                <select id="problemType" required>
+
+                    <option value="">
+                        اختر نوع المشكلة
+                    </option>
+
+                    <option value="الشريحة مقفلة">
+                        الشريحة مقفلة
+                    </option>
+
+                    <option value="لا توجد شبكة">
+                        لا توجد شبكة
+                    </option>
+
+                    <option value="لا تستقبل مكالمات">
+                        لا تستقبل مكالمات
+                    </option>
+
+                    <option value="لا يمكن إجراء مكالمات">
+                        لا يمكن إجراء مكالمات
+                    </option>
+
+                    <option value="مشكلة في الإنترنت">
+                        مشكلة في الإنترنت
+                    </option>
+
+                    <option value="الشريحة تالفة">
+                        الشريحة تالفة
+                    </option>
+
+                    <option value="أخرى">
+                        أخرى
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="problemNotes">
+                    ملاحظات
+                </label>
+
+                <textarea
+                    id="problemNotes"
+                    rows="5"
+                    placeholder="اكتب تفاصيل المشكلة هنا..."></textarea>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button type="submit">
+                    حفظ المشكلة
+                </button>
+
+                <button
+                    type="button"
+                    id="clearProblemForm">
+
+                    إلغاء
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- سجل المشاكل -->
+
+    <div
+        class="table-card problem-history-card">
+
+        <h2>
+            سجل مشاكل العميل
+        </h2>
+
+        <div id="problemHistory">
+
+            <div class="empty">
+                ابحث عن زبون لعرض المشاكل الخاصة به
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
