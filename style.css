@@ -1127,3 +1127,232 @@ textarea {
         font-size: 15px;
     }
 }
+/* =========================
+FINAL MOBILE RESPONSIVE
+========================= */
+
+.header-content {
+width: 100%;
+max-width: 1400px;
+margin: 0 auto;
+
+```
+display: flex;
+align-items: center;
+justify-content: space-between;
+
+gap: 20px;
+```
+
+}
+
+@media (max-width: 768px) {
+
+```
+header {
+    padding: 15px 20px;
+}
+
+
+.header-content {
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+
+.logo {
+    max-width: calc(100% - 55px);
+}
+
+
+.logo h1 {
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+
+.logo i {
+    font-size: 24px;
+}
+
+
+.menu-btn {
+    display: block;
+    flex-shrink: 0;
+}
+
+
+#mainNav {
+    display: none;
+
+    width: 100%;
+
+    flex-direction: column;
+
+    gap: 0;
+
+    margin-top: 10px;
+}
+
+
+#mainNav.active {
+    display: flex;
+}
+
+
+#mainNav a {
+    width: 100%;
+
+    text-align: center;
+
+    padding: 12px 10px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+/* Hero */
+
+.hero {
+    min-height: 300px;
+
+    padding: 35px 20px;
+}
+
+
+.hero-content {
+    width: 100%;
+}
+
+
+.hero-content h2 {
+    font-size: 28px;
+
+    line-height: 1.5;
+}
+
+
+.hero-content p {
+    font-size: 15px;
+
+    line-height: 1.9;
+}
+
+
+.hero-btn {
+    width: 100%;
+
+    max-width: 280px;
+
+    padding: 13px 20px;
+}
+
+
+/* Main */
+
+.container {
+    width: 92%;
+
+    margin: 30px auto;
+}
+
+
+/* Dashboard cards */
+
+.cards {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+
+    margin-bottom: 40px;
+}
+
+
+.card {
+    padding: 25px 20px;
+}
+
+
+.card i {
+    font-size: 35px;
+}
+
+
+/* Services */
+
+.quick-menu h2,
+.dashboard-info h2 {
+    font-size: 25px;
+}
+
+
+.menu-grid {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+}
+
+
+.menu-card {
+    padding: 25px 20px;
+}
+
+
+.menu-card i {
+    font-size: 40px;
+}
+
+
+/* Information */
+
+.info-grid {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+}
+
+
+.info-box {
+    padding: 22px 18px;
+}
+
+
+/* Footer */
+
+footer {
+    margin-top: 35px;
+
+    padding: 20px 15px;
+
+    font-size: 14px;
+}
+```
+
+}
+
+/* Very small phones */
+
+@media (max-width: 400px) {
+
+```
+.logo h1 {
+    font-size: 15px;
+}
+
+
+.hero-content h2 {
+    font-size: 24px;
+}
+
+
+.hero-content p {
+    font-size: 14px;
+}
+
+
+.container {
+    width: 94%;
+}
+
+
+}
