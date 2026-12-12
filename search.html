@@ -1,105 +1,58 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>البحث عن زبون</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a4ff0">
+    <title>البحث | Net Go</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
-
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
-          rel="stylesheet">
-
 </head>
+<body data-page="search">
 
-<body>
-
-<header>
-
-    <div class="logo">
-
-        <h1>Customer Management System</h1>
-
-    </div>
-
-    <nav>
-
-        <a href="index.html">
-            الرئيسية
-        </a>
-
-        <a href="add.html">
-            إضافة زبون
-        </a>
-
-        <a href="search.html"
-           class="active">
-            البحث
-        </a>
-
-        <a href="edit.html">
-            التعديل
-        </a>
-
-        <a href="customers.html">
-            كل العملاء
-        </a>
-
-    </nav>
-
-</header>
-
-
-<main class="page">
-
-    <div class="form-card">
-
-        <h2>
-            البحث عن زبون
-        </h2>
-
-
-        <div class="input-group">
-
-            <label>
-                اكتب اسم الزبون
-            </label>
-
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="اسم الزبون">
-
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand" aria-label="Net Go — الرئيسية">
+                <img src="logo.png" alt="Net Go">
+            </a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html" data-page="home"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                <a href="add.html" data-page="add"><i class="fa-solid fa-user-plus"></i> إضافة زبون</a>
+                <a href="search.html" data-page="search"><i class="fa-solid fa-magnifying-glass"></i> بحث</a>
+                <a href="customers.html" data-page="customers"><i class="fa-solid fa-address-book"></i> الزبائن</a>
+                <a href="edit.html" data-page="edit"><i class="fa-solid fa-pen"></i> تعديل</a>
+                <a href="problems.html" data-page="problems"><i class="fa-solid fa-screwdriver-wrench"></i> المشاكل <span class="nav-badge" id="navProblemsBadge" hidden>0</span></a>
+                <a href="settings.html" data-page="settings"><i class="fa-solid fa-gear"></i> الإعدادات</a>
+            </nav>
         </div>
+    </header>
 
-
-        <button id="searchBtn">
-            بحث
-        </button>
-
-
-        <div id="searchResult">
+    <main class="page">
+        <div class="page-head">
+            <h1><span class="head-icon"><i class="fa-solid fa-magnifying-glass"></i></span> البحث</h1>
+            <p>ابحث بالاسم (محمد يطلع كل محمد) أو بأي جزء من الرقم (010 يطلع كل الأرقام اللي تبدا بـ 010).</p>
         </div>
+        <div class="narrow" style="max-width:900px">
+            <div class="input-icon search-xl">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="searchInput" placeholder="اكتب اسم أو رقم..." autocomplete="off">
+            </div>
+            <p class="search-info" id="searchInfo"></p>
+            <div class="results" id="searchResult"></div>
+        </div>
+    </main>
 
-    </div>
+    <footer class="site-footer">
+        <b>Net Go</b> — نظام إدارة الزبائن والخطوط © <span id="year">2026</span>
+    </footer>
 
-</main>
-
-
-<script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
-
 </html>

@@ -1,2 +1,2 @@
-# Hamdy
-my project
+# Net Go
+نظام إدارة الزبائن والخطوط — افتح index.html في المتصفح.

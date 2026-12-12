@@ -1,275 +1,93 @@
 <!DOCTYPE html>
-
 <html lang="ar" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-```
-<meta name="theme-color" content="#1d2671">
-
-<title>Customer Management System</title>
-
-<link rel="stylesheet" href="style.css">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
-    rel="stylesheet">
-
-<script src="https://kit.fontawesome.com/6d6f6b4d1d.js" crossorigin="anonymous"></script>
-```
-
+    <meta name="theme-color" content="#0a4ff0">
+    <title>الرئيسية | Net Go</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
+<body data-page="home">
 
-<body>
-
-```
-<!-- Header -->
-<header>
-
-    <div class="header-content">
-
-        <div class="logo">
-            <i class="fa-solid fa-sim-card"></i>
-
-            <h1>نظام إدارة الزبائن</h1>
-        </div>
-
-        <button class="menu-btn" id="menuBtn" type="button">
-            ☰
-        </button>
-
-        <nav id="mainNav">
-
-            <a href="index.html">الرئيسية</a>
-
-            <a href="add.html">إضافة زبون</a>
-
-            <a href="search.html">بحث</a>
-
-            <a href="edit.html">تعديل</a>
-
-            <a href="customers.html">الزبائن</a>
-
-            <a href="problems.html">مشاكل الخطوط</a>
-
-            <a href="settings.html">الإعدادات</a>
-
-        </nav>
-
-    </div>
-
-</header>
-
-
-<!-- Hero -->
-<section class="hero">
-
-    <div class="hero-content">
-
-        <h2>
-            نظام إدارة العملاء والخطوط
-        </h2>
-
-        <p>
-            يمكنك إضافة العملاء، البحث عنهم، تعديل بياناتهم،
-            وحفظ جميع البيانات تلقائياً داخل الجهاز.
-        </p>
-
-        <a href="add.html" class="hero-btn">
-            إضافة زبون جديد
-        </a>
-
-    </div>
-
-</section>
-
-
-<!-- Main -->
-<main class="container">
-
-    <!-- Dashboard Cards -->
-    <div class="cards">
-
-        <div class="card">
-
-            <i class="fa-solid fa-users"></i>
-
-            <h3>عدد العملاء</h3>
-
-            <span id="customerCount">
-                0
-            </span>
-
-        </div>
-
-
-        <div class="card">
-
-            <i class="fa-solid fa-phone"></i>
-
-            <h3>عدد الخطوط</h3>
-
-            <span id="lineCount">
-                0
-            </span>
-
-        </div>
-
-
-        <div class="card">
-
-            <i class="fa-solid fa-user-plus"></i>
-
-            <h3>آخر زبون</h3>
-
-            <span id="lastCustomer">
-                لا يوجد
-            </span>
-
-        </div>
-
-    </div>
-
-
-    <!-- Quick Menu -->
-    <section class="quick-menu">
-
-        <h2>
-            الخدمات
-        </h2>
-
-        <div class="menu-grid">
-
-            <a href="add.html" class="menu-card">
-
-                <i class="fa-solid fa-user-plus"></i>
-
-                <h3>إضافة زبون</h3>
-
-                <p>
-                    إضافة عميل جديد مع جميع أرقامه.
-                </p>
-
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand" aria-label="Net Go — الرئيسية">
+                <img src="logo.png" alt="Net Go">
             </a>
-
-
-            <a href="search.html" class="menu-card">
-
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-                <h3>البحث</h3>
-
-                <p>
-                    البحث عن أي زبون خلال ثوانٍ.
-                </p>
-
-            </a>
-
-
-            <a href="edit.html" class="menu-card">
-
-                <i class="fa-solid fa-pen"></i>
-
-                <h3>تعديل البيانات</h3>
-
-                <p>
-                    تعديل الاسم أو أرقام الخطوط.
-                </p>
-
-            </a>
-
-
-            <a href="customers.html" class="menu-card">
-
-                <i class="fa-solid fa-address-book"></i>
-
-                <h3>كل العملاء</h3>
-
-                <p>
-                    عرض جميع العملاء وإدارتهم.
-                </p>
-
-            </a>
-
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html" data-page="home"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                <a href="add.html" data-page="add"><i class="fa-solid fa-user-plus"></i> إضافة زبون</a>
+                <a href="search.html" data-page="search"><i class="fa-solid fa-magnifying-glass"></i> بحث</a>
+                <a href="customers.html" data-page="customers"><i class="fa-solid fa-address-book"></i> الزبائن</a>
+                <a href="edit.html" data-page="edit"><i class="fa-solid fa-pen"></i> تعديل</a>
+                <a href="problems.html" data-page="problems"><i class="fa-solid fa-screwdriver-wrench"></i> المشاكل <span class="nav-badge" id="navProblemsBadge" hidden>0</span></a>
+                <a href="settings.html" data-page="settings"><i class="fa-solid fa-gear"></i> الإعدادات</a>
+            </nav>
         </div>
+    </header>
 
-    </section>
+    <main class="page">
+        <section class="hero">
+            <h1>أهلاً بيك في Net Go</h1>
+            <p>إدارة الزبائن وخطوطهم ومشاكلهم من مكان واحد. ابحث بالاسم أو بأي جزء من الرقم.</p>
+            <form class="hero-search" id="quickSearchForm" role="search">
+                <input type="search" id="quickSearch" placeholder="اسم الزبون أو رقم الخط... مثلاً 092 أو محمد" autocomplete="off">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> بحث</button>
+            </form>
+        </section>
 
-
-    <!-- System Information -->
-    <section class="dashboard-info">
-
-        <h2>
-            معلومات النظام
-        </h2>
-
-        <div class="info-grid">
-
-            <div class="info-box">
-
-                <i class="fa-solid fa-database"></i>
-
-                <h3>حفظ تلقائي</h3>
-
-                <p>
-                    جميع البيانات يتم حفظها تلقائياً داخل المتصفح،
-                    ولن تضيع بعد إغلاق الموقع.
-                </p>
-
+        <section class="stats">
+            <div class="stat">
+                <span class="stat-icon"><i class="fa-solid fa-users"></i></span>
+                <div><span class="stat-label">عدد الزبائن</span><span class="stat-value" id="customerCount">0</span></div>
             </div>
-
-
-            <div class="info-box">
-
-                <i class="fa-solid fa-shield-halved"></i>
-
-                <h3>إدارة آمنة</h3>
-
-                <p>
-                    يمكنك إضافة العملاء وتعديل بياناتهم
-                    وحذفهم بسهولة وأمان.
-                </p>
-
+            <div class="stat">
+                <span class="stat-icon"><i class="fa-solid fa-sim-card"></i></span>
+                <div><span class="stat-label">عدد الخطوط</span><span class="stat-value" id="lineCount">0</span></div>
             </div>
-
-
-            <div class="info-box">
-
-                <i class="fa-solid fa-bolt"></i>
-
-                <h3>بحث سريع</h3>
-
-                <p>
-                    ابحث عن أي زبون خلال ثوانٍ باستخدام الاسم
-                    أو جزء منه.
-                </p>
-
+            <div class="stat">
+                <span class="stat-icon warn"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                <div><span class="stat-label">مشاكل مفتوحة</span><span class="stat-value" id="openProblemCount">0</span></div>
             </div>
+            <div class="stat">
+                <span class="stat-icon"><i class="fa-solid fa-user-clock"></i></span>
+                <div><span class="stat-label">آخر زبون</span><span class="stat-value text" id="lastCustomer">لا يوجد</span></div>
+            </div>
+        </section>
 
+        <section class="quick">
+            <a href="add.html" class="quick-card"><i class="fa-solid fa-user-plus"></i><h3>إضافة زبون</h3><p>زبون جديد مع كل أرقامه</p></a>
+            <a href="search.html" class="quick-card"><i class="fa-solid fa-magnifying-glass"></i><h3>البحث</h3><p>بالاسم أو بأي جزء من الرقم</p></a>
+            <a href="customers.html" class="quick-card"><i class="fa-solid fa-address-book"></i><h3>كل الزبائن</h3><p>عرض وتعديل وحذف</p></a>
+            <a href="problems.html" class="quick-card"><i class="fa-solid fa-screwdriver-wrench"></i><h3>مشاكل الخطوط</h3><p>تسجيل ومتابعة المشاكل</p></a>
+        </section>
+
+        <div class="grid-2">
+            <section class="panel">
+                <h2 class="panel-title"><i class="fa-solid fa-triangle-exclamation"></i> آخر المشاكل المفتوحة
+                    <a class="panel-link" href="problems.html">عرض الكل</a></h2>
+                <div id="recentProblems"></div>
+            </section>
+            <section class="panel">
+                <h2 class="panel-title"><i class="fa-solid fa-user-clock"></i> آخر الزبائن المضافين
+                    <a class="panel-link" href="customers.html">عرض الكل</a></h2>
+                <div id="recentCustomers"></div>
+            </section>
         </div>
+    </main>
 
-    </section>
+    <footer class="site-footer">
+        <b>Net Go</b> — نظام إدارة الزبائن والخطوط © <span id="year">2026</span>
+    </footer>
 
-</main>
-
-
-<!-- Footer -->
-<footer>
-
-    <p>
-        Customer Management System © 2026
-    </p>
-
-</footer>
-
-
-<script src="script.js"></script>
-```
-
+    <script src="script.js"></script>
 </body>
-
 </html>

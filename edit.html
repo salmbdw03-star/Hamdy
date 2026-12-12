@@ -1,129 +1,96 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>تعديل بيانات زبون</title>
-
-    <link rel="stylesheet" href="style.css">
-
+    <meta name="theme-color" content="#0a4ff0">
+    <title>تعديل زبون | Net Go</title>
+    <link rel="icon" type="image/png" href="icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
-        rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
+<body data-page="edit">
 
-<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand" aria-label="Net Go — الرئيسية">
+                <img src="logo.png" alt="Net Go">
+            </a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html" data-page="home"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                <a href="add.html" data-page="add"><i class="fa-solid fa-user-plus"></i> إضافة زبون</a>
+                <a href="search.html" data-page="search"><i class="fa-solid fa-magnifying-glass"></i> بحث</a>
+                <a href="customers.html" data-page="customers"><i class="fa-solid fa-address-book"></i> الزبائن</a>
+                <a href="edit.html" data-page="edit"><i class="fa-solid fa-pen"></i> تعديل</a>
+                <a href="problems.html" data-page="problems"><i class="fa-solid fa-screwdriver-wrench"></i> المشاكل <span class="nav-badge" id="navProblemsBadge" hidden>0</span></a>
+                <a href="settings.html" data-page="settings"><i class="fa-solid fa-gear"></i> الإعدادات</a>
+            </nav>
+        </div>
+    </header>
 
-<header>
+    <main class="page">
+        <div class="page-head">
+            <h1><span class="head-icon"><i class="fa-solid fa-pen"></i></span> تعديل بيانات زبون</h1>
+            <p>ابحث عن الزبون بالاسم أو الرقم، وعدّل اسمه أو أرقامه.</p>
+        </div>
+        <div class="narrow">
+            <section class="panel">
+                <div class="field" style="margin:0">
+                    <label for="editSearch">اختار الزبون</label>
+                    <div class="picker">
+                        <div class="input-icon">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="search" id="editSearch" placeholder="اكتب اسم الزبون أو رقمه..." autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-<div class="logo">
+            <section class="panel" id="editEmpty">
+                <div class="empty"><i class="fa-solid fa-user-pen"></i> ابحث عن زبون فوق عشان تعدل بياناته</div>
+            </section>
 
-<h1>Customer Management System</h1>
+            <form id="editForm" class="panel" novalidate hidden>
+                <div class="edit-head">
+                    <span class="avatar lg"><i class="fa-solid fa-user"></i></span>
+                    <div><h2 id="editTitle"></h2><p id="editMeta"></p></div>
+                    <a class="btn btn-light btn-sm" id="editProblemsLink" href="problems.html"><i class="fa-solid fa-screwdriver-wrench"></i> مشاكله</a>
+                </div>
 
-</div>
+                <div class="field">
+                    <label for="editName">اسم الزبون</label>
+                    <input type="text" id="editName" autocomplete="off">
+                    <p class="hint">ما ينفعش تغيّر الاسم لاسم زبون ثاني مسجل.</p>
+                </div>
 
-<nav>
+                <div class="field">
+                    <label>أرقام الخطوط</label>
+                    <div class="phone-rows" id="editPhones"></div>
+                    <button type="button" class="btn btn-outline btn-block" id="addEditPhone">
+                        <i class="fa-solid fa-plus"></i> إضافة خط
+                    </button>
+                    <p class="hint">حذف رقم يتم مباشرة. لو حذفت الرقم الوحيد، الزبون ينحذف بالكامل.</p>
+                </div>
 
-<a href="index.html">الرئيسية</a>
+                <div class="form-footer">
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات</button>
+                    <span class="spacer"></span>
+                    <button type="button" class="btn btn-danger-soft" id="deleteCustomerBtn"><i class="fa-solid fa-trash-can"></i> حذف الزبون</button>
+                </div>
+            </form>
+        </div>
+    </main>
 
-<a href="add.html">إضافة زبون</a>
+    <footer class="site-footer">
+        <b>Net Go</b> — نظام إدارة الزبائن والخطوط © <span id="year">2026</span>
+    </footer>
 
-<a href="search.html">البحث</a>
-
-<a href="edit.html" class="active">التعديل</a>
-
-<a href="customers.html">كل العملاء</a>
-
-</nav>
-
-</header>
-
-<main class="page">
-
-<div class="form-card">
-
-<h2>
-
-تعديل بيانات زبون
-
-</h2>
-
-<div class="input-group">
-
-<label>
-
-ابحث عن الزبون
-
-</label>
-
-<input
-type="text"
-id="editSearch"
-placeholder="اكتب اسم الزبون">
-
-</div>
-
-<button id="loadCustomer">
-
-تحميل البيانات
-
-</button>
-
-<form id="editForm" style="display:none;">
-
-<div class="input-group">
-
-<label>
-
-اسم الزبون
-
-</label>
-
-<input
-type="text"
-id="editName">
-
-</div>
-
-<div id="editPhones">
-
-</div>
-
-<div class="buttons">
-
-<button
-type="button"
-id="addEditPhone">
-
-+ إضافة خط
-
-</button>
-
-<button
-type="submit">
-
-حفظ التعديلات
-
-</button>
-
-</div>
-
-</form>
-
-</div>
-
-</main>
-
-<script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
-
 </html>

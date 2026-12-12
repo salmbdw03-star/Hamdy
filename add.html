@@ -1,125 +1,75 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>إضافة زبون</title>
-
-    <link rel="stylesheet" href="style.css">
-
+    <meta name="theme-color" content="#0a4ff0">
+    <title>إضافة زبون | Net Go</title>
+    <link rel="icon" type="image/png" href="icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
-        rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
+<body data-page="add">
 
-<body>
-
-    <header>
-
-        <div class="logo">
-
-            <h1>Customer Management System</h1>
-
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand" aria-label="Net Go — الرئيسية">
+                <img src="logo.png" alt="Net Go">
+            </a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html" data-page="home"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                <a href="add.html" data-page="add"><i class="fa-solid fa-user-plus"></i> إضافة زبون</a>
+                <a href="search.html" data-page="search"><i class="fa-solid fa-magnifying-glass"></i> بحث</a>
+                <a href="customers.html" data-page="customers"><i class="fa-solid fa-address-book"></i> الزبائن</a>
+                <a href="edit.html" data-page="edit"><i class="fa-solid fa-pen"></i> تعديل</a>
+                <a href="problems.html" data-page="problems"><i class="fa-solid fa-screwdriver-wrench"></i> المشاكل <span class="nav-badge" id="navProblemsBadge" hidden>0</span></a>
+                <a href="settings.html" data-page="settings"><i class="fa-solid fa-gear"></i> الإعدادات</a>
+            </nav>
         </div>
-
-        <nav>
-
-            <a href="index.html">الرئيسية</a>
-
-            <a href="add.html" class="active">إضافة زبون</a>
-
-            <a href="search.html">البحث</a>
-
-            <a href="edit.html">التعديل</a>
-
-            <a href="customers.html">كل العملاء</a>
-
-        </nav>
-
     </header>
 
     <main class="page">
-
-        <div class="form-card">
-
-            <h2>
-
-                إضافة زبون جديد
-
-            </h2>
-
-            <form id="customerForm">
-
-                <div class="input-group">
-
-                    <label>
-
-                        اسم الزبون
-
-                    </label>
-
-                    <input
-                        type="text"
-                        id="customerName"
-                        placeholder="اكتب اسم الزبون"
-                        required>
-
-                </div>
-
-                <div id="phoneContainer">
-
-                    <div class="phone-item">
-
-                        <label>
-
-                            رقم الخط
-
-                        </label>
-
-                        <input
-                            type="text"
-                            class="phoneInput"
-                            placeholder="09xxxxxxxx">
-
-                    </div>
-
-                </div>
-
-                <div class="buttons">
-
-                    <button
-                        type="button"
-                        id="addPhone">
-
-                        + إضافة خط
-
-                    </button>
-
-                    <button
-                        type="submit">
-
-                        حفظ الزبون
-
-                    </button>
-
-                </div>
-
-            </form>
-
+        <div class="page-head">
+            <h1><span class="head-icon"><i class="fa-solid fa-user-plus"></i></span> إضافة زبون جديد</h1>
+            <p>اكتب اسم الزبون وأرقام خطوطه. لو الزبون مسجل من قبل، تقدر تضيف له أرقام جديدة بس.</p>
         </div>
+        <section class="panel narrow">
+            <form id="customerForm" novalidate>
+                <div class="field">
+                    <label for="customerName">اسم الزبون</label>
+                    <div class="input-icon">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="customerName" placeholder="مثلاً: محمد علي" autocomplete="off">
+                    </div>
+                </div>
+                <div class="notice notice-warning" id="nameNotice" hidden></div>
 
+                <div class="field">
+                    <label>أرقام الخطوط</label>
+                    <div class="phone-rows" id="phoneContainer"></div>
+                    <button type="button" class="btn btn-outline btn-block" id="addPhone">
+                        <i class="fa-solid fa-plus"></i> إضافة خط آخر
+                    </button>
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> حفظ الزبون</button>
+                    <a href="customers.html" class="btn btn-light">كل الزبائن</a>
+                </div>
+            </form>
+        </section>
     </main>
 
+    <footer class="site-footer">
+        <b>Net Go</b> — نظام إدارة الزبائن والخطوط © <span id="year">2026</span>
+    </footer>
+
     <script src="script.js"></script>
-
 </body>
-
 </html>

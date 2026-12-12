@@ -1,222 +1,110 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>مشاكل العملاء</title>
-
-    <link rel="stylesheet" href="style.css">
-
+    <meta name="theme-color" content="#0a4ff0">
+    <title>مشاكل الخطوط | Net Go</title>
+    <link rel="icon" type="image/png" href="icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
+<body data-page="problems">
 
-<body>
-
-<header>
-
-    <div class="logo">
-        <h1>Customer Management System</h1>
-    </div>
-
-    <nav>
-
-        <a href="index.html">الرئيسية</a>
-
-        <a href="add.html">إضافة زبون</a>
-
-        <a href="search.html">البحث</a>
-
-        <a href="edit.html">التعديل</a>
-
-        <a href="customers.html">كل العملاء</a>
-
-        <a href="problems.html" class="active">مشاكل العملاء</a>
-
-    </nav>
-
-</header>
-
-
-<main class="page">
-
-    <div class="form-card">
-
-        <h2>تسجيل مشكلة عميل</h2>
-
-        <!-- البحث عن العميل -->
-
-        <div class="input-group">
-
-            <label for="problemCustomerSearch">
-                اسم الزبون
-            </label>
-
-            <input
-                type="text"
-                id="problemCustomerSearch"
-                placeholder="اكتب اسم الزبون">
-
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand" aria-label="Net Go — الرئيسية">
+                <img src="logo.png" alt="Net Go">
+            </a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html" data-page="home"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                <a href="add.html" data-page="add"><i class="fa-solid fa-user-plus"></i> إضافة زبون</a>
+                <a href="search.html" data-page="search"><i class="fa-solid fa-magnifying-glass"></i> بحث</a>
+                <a href="customers.html" data-page="customers"><i class="fa-solid fa-address-book"></i> الزبائن</a>
+                <a href="edit.html" data-page="edit"><i class="fa-solid fa-pen"></i> تعديل</a>
+                <a href="problems.html" data-page="problems"><i class="fa-solid fa-screwdriver-wrench"></i> المشاكل <span class="nav-badge" id="navProblemsBadge" hidden>0</span></a>
+                <a href="settings.html" data-page="settings"><i class="fa-solid fa-gear"></i> الإعدادات</a>
+            </nav>
         </div>
+    </header>
 
-        <button
-            type="button"
-            id="findProblemCustomer">
-
-            البحث عن الزبون
-
-        </button>
-
-
-        <!-- معلومات العميل -->
-
-        <div
-            id="problemCustomerInfo"
-            class="problem-customer-info"
-            style="display:none;">
-
-            <h3 id="problemCustomerName"></h3>
-
-            <p>
-                عدد الخطوط:
-                <strong id="problemCustomerLines"></strong>
-            </p>
-
+    <main class="page">
+        <div class="page-head">
+            <h1><span class="head-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span> مشاكل الخطوط</h1>
+            <p>سجّل المشكلة واربطها بالزبون. كل المشاكل تظهر تحت مباشرة.</p>
         </div>
+        <div class="grid-side">
+            <section class="panel sticky-side">
+                <h2 class="panel-title"><i class="fa-solid fa-circle-plus"></i> تسجيل مشكلة جديدة</h2>
+                <form id="problemForm" novalidate>
+                    <div class="field">
+                        <label for="problemCustomerSearch">الزبون صاحب المشكلة</label>
+                        <div class="picker" id="problemPicker">
+                            <div class="input-icon">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="search" id="problemCustomerSearch" placeholder="ابحث بالاسم أو الرقم..." autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="selected-customer" id="selectedCustomer" hidden></div>
+                    </div>
 
+                    <div class="field">
+                        <label for="problemPhone">الخط اللي فيه المشكلة</label>
+                        <select id="problemPhone" disabled><option value="">اختار الزبون أول</option></select>
+                    </div>
 
-        <!-- نموذج المشكلة -->
+                    <div class="field">
+                        <label for="problemType">نوع المشكلة</label>
+                        <select id="problemType">
+                            <option value="">اختار نوع المشكلة</option>
+                            <option>الشريحة مقفلة</option>
+                            <option>لا توجد شبكة</option>
+                            <option>لا تستقبل مكالمات</option>
+                            <option>لا يمكن إجراء مكالمات</option>
+                            <option>مشكلة في الإنترنت</option>
+                            <option>مشكلة في الرصيد أو الباقة</option>
+                            <option>الشريحة تالفة أو مفقودة</option>
+                            <option>أخرى</option>
+                        </select>
+                    </div>
 
-        <form
-            id="problemForm"
-            style="display:none;">
+                    <div class="field">
+                        <label for="problemDescription">شن المشكلة؟</label>
+                        <textarea id="problemDescription" rows="4" placeholder="اكتب تفاصيل المشكلة..."></textarea>
+                    </div>
 
-            <div class="input-group">
+                    <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-floppy-disk"></i> حفظ المشكلة</button>
+                </form>
+            </section>
 
-                <label for="problemPhone">
-                    الشريحة التي فيها المشكلة
-                </label>
-
-                <select id="problemPhone" required>
-
-                    <option value="">
-                        اختر رقم الخط
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <div class="input-group">
-
-                <label for="problemType">
-                    نوع المشكلة
-                </label>
-
-                <select id="problemType" required>
-
-                    <option value="">
-                        اختر نوع المشكلة
-                    </option>
-
-                    <option value="الشريحة مقفلة">
-                        الشريحة مقفلة
-                    </option>
-
-                    <option value="لا توجد شبكة">
-                        لا توجد شبكة
-                    </option>
-
-                    <option value="لا تستقبل مكالمات">
-                        لا تستقبل مكالمات
-                    </option>
-
-                    <option value="لا يمكن إجراء مكالمات">
-                        لا يمكن إجراء مكالمات
-                    </option>
-
-                    <option value="مشكلة في الإنترنت">
-                        مشكلة في الإنترنت
-                    </option>
-
-                    <option value="الشريحة تالفة">
-                        الشريحة تالفة
-                    </option>
-
-                    <option value="أخرى">
-                        أخرى
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <div class="input-group">
-
-                <label for="problemNotes">
-                    ملاحظات
-                </label>
-
-                <textarea
-                    id="problemNotes"
-                    rows="5"
-                    placeholder="اكتب تفاصيل المشكلة هنا..."></textarea>
-
-            </div>
-
-
-            <div class="buttons">
-
-                <button type="submit">
-                    حفظ المشكلة
-                </button>
-
-                <button
-                    type="button"
-                    id="clearProblemForm">
-
-                    إلغاء
-
-                </button>
-
-            </div>
-
-        </form>
-
-    </div>
-
-
-    <!-- سجل المشاكل -->
-
-    <div
-        class="table-card problem-history-card">
-
-        <h2>
-            سجل مشاكل العميل
-        </h2>
-
-        <div id="problemHistory">
-
-            <div class="empty">
-                ابحث عن زبون لعرض المشاكل الخاصة به
-            </div>
-
+            <section class="panel">
+                <div class="toolbar">
+                    <div class="tabs">
+                        <button type="button" class="tab active" data-status="all">الكل <span class="count">0</span></button>
+                        <button type="button" class="tab" data-status="open">مفتوحة <span class="count">0</span></button>
+                        <button type="button" class="tab" data-status="solved">محلولة <span class="count">0</span></button>
+                    </div>
+                    <div class="input-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="problemFilter" placeholder="بحث في المشاكل بالاسم أو الرقم أو النص..." autocomplete="off">
+                    </div>
+                </div>
+                <div class="filter-chip" id="customerFilterChip" hidden></div>
+                <div class="problem-list" id="problemList"></div>
+            </section>
         </div>
+    </main>
 
-    </div>
+    <footer class="site-footer">
+        <b>Net Go</b> — نظام إدارة الزبائن والخطوط © <span id="year">2026</span>
+    </footer>
 
-</main>
-
-
-<script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
-
 </html>
