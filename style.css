@@ -891,3 +891,49 @@ td.actions .icon-btn + .icon-btn { margin-inline-start: 4px; }
     .result-actions .btn { flex: 1; }
     .modal-actions { flex-direction: column-reverse; }
 }
+
+/* ---------------- تجديد الشرائح ---------------- */
+
+.renew-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border: none;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(10, 79, 240, .25);
+}
+.renew-btn:hover { background: var(--blue-dark); }
+.renew-ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: .76rem;
+    font-weight: 700;
+    color: var(--success);
+    white-space: nowrap;
+}
+.renew-warn {
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--warning);
+    white-space: nowrap;
+    margin-inline-start: 4px;
+}
+.renew-warn.urgent { color: var(--danger); }
+.renew-slot { display: inline-flex; align-items: center; gap: 4px; }
+.chip.due { background: #fff8ec; border-color: #ffd89a; }
+.phone-row .renew-slot { flex-shrink: 0; }
+.phone-list li { flex-wrap: wrap; }
+#dueFilter.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+#dueFilter.active .count-pill { background: #fff; }
+.rules-list { list-style: none; margin-top: 10px; display: grid; gap: 6px; }
+.rules-list li { background: var(--blue-50); border-radius: 8px; padding: 6px 12px; font-size: .9rem; }
+.chips { flex-direction: column; align-items: flex-start; }

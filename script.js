@@ -88,6 +88,11 @@ function getParam(name) {
 
 /* ---------------- ترحيل البيانات القديمة ---------------- */
 
+function monthKeyNow() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+}
+
 (function migrate() {
     let changedC = false;
     let changedP = false;
@@ -100,6 +105,11 @@ function getParam(name) {
         const cleaned = [...new Set(c.phones.map(normalizePhone).filter(Boolean))];
         if (cleaned.join() !== c.phones.join()) { c.phones = cleaned; changedC = true; }
         if (!c.createdAt) { c.createdAt = typeof c.id === "number" ? c.id : Date.now(); changedC = true; }
+        // الأرقام القديمة اللي ما عندهاش سجل تجديد تحسب مجددة الشهر هذا (عشان ما تنمسحش فجأة)
+        if (!c.renewals || typeof c.renewals !== "object") { c.renewals = {}; changedC = true; }
+        c.phones.forEach(phone => {
+            if (!c.renewals[phone]) { c.renewals[phone] = monthKeyNow(); changedC = true; }
+        });
     });
 
     // حذف أي زبون بدون أرقام (حسب القاعدة: الزبون لازم يكون عنده رقم)
@@ -144,6 +154,120 @@ function problemsOf(customerId) {
 
 function openProblemsCount() {
     return problems.filter(p => p.status !== "solved").length;
+}
+
+/* =========================================================
+   نظام تجديد الشرائح
+   ---------------------------------------------------------
+   الفكرة: كل زبون عنده "دفتر تجديد" اسمه renewals
+   فيه لكل رقم آخر شهر تجدد فيه، مثلاً:
+       renewals = { "0101234567": "2026-12" }
+   لو الشهر المسجل مش هو الشهر الحالي → الشريحة تحتاج تجديد.
+   لو جا يوم الحذف ولسه ما تجددتش → تنمسح أوتوماتيك.
+   ========================================================= */
+
+// قواعد الحذف: بداية الرقم → يوم الحذف في الشهر
+// (تبي تزيد قاعدة جديدة؟ زيد سطر هنا بس)
+const RENEWAL_RULES = [
+    { prefixes: ["010", "011"], deleteDay: 15 },
+    { prefixes: ["012"], deleteDay: 30 }
+];
+
+// مفتاح الشهر الحالي بصيغة "2026-12"
+function monthKey(date = new Date()) {
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
+}
+
+// نلقوا القاعدة اللي تنطبق على الرقم (أو null لو ما فيش)
+function getRenewalRule(phone) {
+    return RENEWAL_RULES.find(rule => rule.prefixes.some(prefix => phone.startsWith(prefix))) || null;
+}
+
+// يوم الحذف في الشهر الحالي. فبراير ما فيهش يوم 30، فناخذو آخر يوم فيه
+function deleteDayThisMonth(phone, today = new Date()) {
+    const rule = getRenewalRule(phone);
+    if (!rule) return null;
+    const lastDayOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+    return Math.min(rule.deleteDay, lastDayOfMonth);
+}
+
+function isRenewed(customer, phone) {
+    return (customer.renewals || {})[phone] === monthKey();
+}
+
+function markRenewed(customer, phone) {
+    if (!customer.renewals) customer.renewals = {};
+    customer.renewals[phone] = monthKey();
+}
+
+// كل الشرائح اللي محتاجة تجديد الشهر هذا (مرتبة: الأقرب للحذف أول)
+function phonesNeedingRenewal() {
+    const list = [];
+    customers.forEach(c => c.phones.forEach(phone => {
+        if (!isRenewed(c, phone)) list.push({ customer: c, phone, deleteDay: deleteDayThisMonth(phone) });
+    }));
+    return list.sort((a, b) => (a.deleteDay ?? 99) - (b.deleteDay ?? 99));
+}
+
+// زر التجديد أو علامة "مجددة" قدام كل شريحة
+function renewalBadge(customer, phone) {
+    if (isRenewed(customer, phone)) {
+        return `<span class="renew-ok" title="مجددة لشهر ${monthKey()}"><i class="fa-solid fa-circle-check"></i> مجددة</span>`;
+    }
+    const day = deleteDayThisMonth(phone);
+    const left = day ? day - new Date().getDate() : null;
+    const warn = day
+        ? `<small class="renew-warn ${left <= 3 ? "urgent" : ""}">${left <= 0 ? "تنمسح اليوم" : `تنمسح يوم ${day}`}</small>`
+        : "";
+    return `<button type="button" class="renew-btn" data-renew="${escapeHtml(phone)}" data-id="${customer.id}">
+                <i class="fa-solid fa-rotate"></i> تجديد</button>${warn}`;
+}
+
+// لما يضغط زر التجديد
+function renewPhone(customerId, phone) {
+    const c = getCustomer(customerId);
+    if (!c || !c.phones.includes(phone)) return false;
+    markRenewed(c, phone);
+    saveCustomers();
+    toast(`تم تجديد الشريحة ${phone} لهذا الشهر`);
+    return true;
+}
+
+/*
+  الحذف الأوتوماتيكي: يشتغل كل ما يتفتح الموقع.
+  - الشريحة اللي ما تجددتش وجا يوم حذفها → تنمسح (مع مشاكلها)
+  - لو كانت الشريحة الوحيدة للزبون → الزبون كله ينمسح
+  ملاحظة: نستعملو نفس منطق deletePhone/deleteCustomer لكن بدون رسالة تأكيد
+*/
+function runAutoDelete(today = new Date()) {
+    const day = today.getDate();
+    const removedPhones = [];
+    const removedCustomers = [];
+
+    customers.forEach(c => {
+        const expired = c.phones.filter(phone => {
+            const deleteDay = deleteDayThisMonth(phone, today);
+            return deleteDay && day >= deleteDay && !isRenewed(c, phone);
+        });
+        if (!expired.length) return;
+
+        c.phones = c.phones.filter(phone => !expired.includes(phone));
+        expired.forEach(phone => {
+            if (c.renewals) delete c.renewals[phone];
+            removedPhones.push(phone);
+        });
+        problems = problems.filter(p => !(String(p.customerId) === String(c.id) && expired.includes(p.phone)));
+        if (c.phones.length === 0) removedCustomers.push(c);
+    });
+
+    if (!removedPhones.length) return null;
+
+    const goneIds = removedCustomers.map(c => String(c.id));
+    customers = customers.filter(c => !goneIds.includes(String(c.id)));
+    problems = problems.filter(p => !goneIds.includes(String(p.customerId)));
+    saveCustomers();
+    saveProblems();
+    return { phones: removedPhones, customers: removedCustomers.map(c => c.name) };
 }
 
 /*
@@ -347,6 +471,7 @@ async function deletePhone(customerId, phone) {
     if (!ok) return false;
 
     c.phones = c.phones.filter(p => p !== phone);
+    if (c.renewals) delete c.renewals[phone];
     problems = problems.filter(p => !(String(p.customerId) === String(c.id) && p.phone === phone));
     saveCustomers();
     saveProblems();
@@ -443,6 +568,7 @@ function initLayout() {
    ========================================================= */
 
 function initHome() {
+    window.refreshPage = initHome;
     $("#customerCount").textContent = customers.length;
     $("#lineCount").textContent = totalLines();
     $("#openProblemCount").textContent = openProblemsCount();
@@ -454,6 +580,22 @@ function initHome() {
         e.preventDefault();
         location.href = "search.html?q=" + encodeURIComponent(quick.value.trim());
     });
+
+    // الشرائح اللي تحتاج تجديد الشهر هذا
+    const due = phonesNeedingRenewal();
+    $("#dueStat").textContent = due.length;
+    const renewBox = $("#renewList");
+    if (!due.length) {
+        renewBox.innerHTML = `<div class="empty small"><i class="fa-solid fa-circle-check"></i> كل الشرائح مجددة للشهر هذا</div>`;
+    } else {
+        renewBox.innerHTML = due.slice(0, 8).map(d => `
+            <div class="mini-row">
+                <span class="avatar">${escapeHtml(d.customer.name.charAt(0))}</span>
+                <span class="mini-main"><b>${escapeHtml(d.customer.name)}</b> <span class="muted" dir="ltr">${escapeHtml(d.phone)}</span></span>
+                <span class="renew-slot">${renewalBadge(d.customer, d.phone)}</span>
+            </div>`).join("")
+            + (due.length > 8 ? `<a class="panel-link" style="display:block;text-align:center;margin-top:8px" href="customers.html?due=1">عرض الكل (${due.length})</a>` : "");
+    }
 
     // آخر المشاكل المفتوحة
     const box = $("#recentProblems");
@@ -576,6 +718,7 @@ function initAdd() {
         const err = validatePhones(newOnes, existing.id);
         if (err) { toast(err, "error"); return; }
         existing.phones.push(...newOnes);
+        newOnes.forEach(phone => markRenewed(existing, phone)); // الرقم الجديد يبدا مجدد
         saveCustomers();
         toast(`تمت إضافة ${newOnes.length} ${newOnes.length === 1 ? "خط" : "خطوط"} للزبون ${existing.name}`);
         resetForm();
@@ -608,7 +751,9 @@ function initAdd() {
         const err = validatePhones(phones);
         if (err) { toast(err, "error"); return; }
 
-        customers.push({ id: newId(), name, phones, createdAt: Date.now() });
+        const customer = { id: newId(), name, phones, createdAt: Date.now(), renewals: {} };
+        phones.forEach(phone => markRenewed(customer, phone)); // الأرقام الجديدة تبدا مجددة
+        customers.push(customer);
         saveCustomers();
         toast(`تمت إضافة الزبون ${name} بنجاح`);
         resetForm();
@@ -641,6 +786,7 @@ function resultCard(r, query) {
                     const hit = r.isDigits && p.includes(r.digitQ);
                     return `<li class="${hit ? "hit" : ""}">
                         <span class="phone-number" dir="ltr">${r.isDigits ? highlight(p, r.digitQ) : escapeHtml(p)}</span>
+                        <span class="renew-slot">${renewalBadge(c, p)}</span>
                         <span class="phone-actions">
                             <a href="tel:${escapeHtml(p)}" class="icon-btn" title="اتصال"><i class="fa-solid fa-phone"></i></a>
                             <button type="button" class="icon-btn" data-copy="${escapeHtml(p)}" title="نسخ"><i class="fa-regular fa-copy"></i></button>
@@ -682,6 +828,7 @@ function initSearch() {
         box.innerHTML = results.map(r => resultCard(r, q)).join("");
     };
 
+    window.refreshPage = run; // بعد التجديد نعيدو عرض النتائج
     input.value = getParam("q") || "";
     input.addEventListener("input", run);
     box.addEventListener("click", e => {
@@ -701,12 +848,21 @@ function initCustomers() {
     const filter = $("#customerFilter");
     const count = $("#customersCount");
 
+    const dueBtn = $("#dueFilter");
+    let onlyDue = getParam("due") === "1";
+
     const render = () => {
         const q = filter.value.trim();
         let rows;
         if (q) rows = searchCustomers(q);
         else rows = [...customers].sort((a, b) => b.createdAt - a.createdAt)
             .map(c => ({ customer: c, sortedPhones: c.phones, isDigits: false }));
+
+        // فلتر "تحتاج تجديد": نخلو بس الزبائن اللي عندهم شريحة ما تجددتش
+        const dueCount = phonesNeedingRenewal().length;
+        $("#dueCount").textContent = dueCount;
+        dueBtn.classList.toggle("active", onlyDue);
+        if (onlyDue) rows = rows.filter(r => r.customer.phones.some(p => !isRenewed(r.customer, p)));
 
         count.textContent = q ? `${rows.length} من ${customers.length}` : customers.length;
 
@@ -735,8 +891,9 @@ function initCustomers() {
                 <td data-label="الخطوط">
                     <div class="chips">
                         ${r.sortedPhones.map(p => `
-                            <span class="chip ${r.isDigits && p.includes(r.digitQ) ? "hit" : ""}">
+                            <span class="chip ${r.isDigits && p.includes(r.digitQ) ? "hit" : ""} ${isRenewed(c, p) ? "" : "due"}">
                                 <span dir="ltr">${r.isDigits ? highlight(p, r.digitQ) : escapeHtml(p)}</span>
+                                ${renewalBadge(c, p)}
                                 <button type="button" class="chip-x" data-del-phone="${escapeHtml(p)}" data-id="${c.id}"
                                     title="${c.phones.length === 1 ? "الرقم الوحيد — حذفه يحذف الزبون" : "حذف الرقم"}">
                                     <i class="fa-solid fa-xmark"></i></button>
@@ -767,6 +924,8 @@ function initCustomers() {
         }
     });
 
+    dueBtn.addEventListener("click", () => { onlyDue = !onlyDue; render(); });
+    window.refreshPage = render;
     filter.value = getParam("q") || "";
     filter.addEventListener("input", render);
     render();
@@ -796,6 +955,10 @@ function initEdit() {
         c.phones.forEach(p => {
             const row = phoneRow(p);
             row.dataset.original = p;
+            const slot = document.createElement("span");
+            slot.className = "renew-slot";
+            slot.innerHTML = renewalBadge(c, p);
+            row.insertBefore(slot, $(".remove-row", row));
             phoneBox.appendChild(row);
         });
         $("#editProblemsLink").href = `problems.html?customer=${c.id}`;
@@ -814,6 +977,7 @@ function initEdit() {
     };
 
     customerPicker(pickerInput, load);
+    window.refreshPage = () => { if (current) load(getCustomer(current.id)); };
 
     $("#addEditPhone").addEventListener("click", () => {
         const row = phoneRow();
@@ -873,8 +1037,19 @@ function initEdit() {
             }
         });
 
+        // نحافظو على حالة تجديد كل رقم حتى لو اتعدل
+        const oldRenewals = current.renewals || {};
+        const newRenewals = {};
+        rows.forEach(r => {
+            const before = r.dataset.original;
+            const after = normalizePhone($(".phone-input", r).value);
+            if (!after) return;
+            newRenewals[after] = (before && oldRenewals[before]) || monthKey();
+        });
+
         current.name = name;
         current.phones = phones;
+        current.renewals = newRenewals;
         problems.forEach(p => { if (String(p.customerId) === String(current.id)) p.customerName = name; });
         saveCustomers();
         saveProblems();
@@ -1104,6 +1279,13 @@ function initProblems() {
    ========================================================= */
 
 function initSettings() {
+    const rulesBox = $("#renewalRules");
+    if (rulesBox) {
+        rulesBox.innerHTML = RENEWAL_RULES.map(r => `
+            <li><span dir="ltr">${r.prefixes.join(" / ")}</span> ← تنمسح يوم <b>${r.deleteDay}</b> لو ما تجددتش</li>`).join("")
+            + `<li class="muted">باقي الأرقام: يطلعلها زر التجديد، لكن ما تنمسحش أوتوماتيك</li>`;
+    }
+
     const stats = () => {
         $("#settingsCustomerCount").textContent = customers.length;
         $("#settingsLineCount").textContent = totalLines();
@@ -1184,6 +1366,16 @@ function initSettings() {
 /* ---------------- تشغيل ---------------- */
 
 document.addEventListener("DOMContentLoaded", () => {
+    // 1) أول حاجة: نمسحو الشرائح اللي فات موعد تجديدها
+    const removed = runAutoDelete();
+
+    // 2) زر "تجديد" في أي صفحة (event delegation: مستمع واحد لكل الأزرار)
+    document.addEventListener("click", e => {
+        const btn = e.target.closest("[data-renew]");
+        if (!btn) return;
+        if (renewPhone(btn.dataset.id, btn.dataset.renew) && window.refreshPage) window.refreshPage();
+    });
+
     initLayout();
     const pages = {
         home: initHome,
@@ -1196,4 +1388,9 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     const init = pages[document.body.dataset.page];
     if (init) init();
+
+    if (removed) {
+        const extra = removed.customers.length ? ` وانحذف ${removed.customers.length} زبون (${removed.customers.join("، ")})` : "";
+        toast(`انحذفت ${removed.phones.length} شريحة لعدم التجديد${extra}`, "warning");
+    }
 });
