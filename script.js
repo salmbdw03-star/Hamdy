@@ -173,9 +173,17 @@ const RENEWAL_RULES = [
     { prefixes: ["012"], deleteDay: 30 }
 ];
 
+// نظام التجديد يبدا يخدم من الشهر هذا (قبله: ما فيش زر تجديد ولا حذف)
+const RENEWAL_START_MONTH = "2027-01";
+
 // مفتاح الشهر الحالي بصيغة "2026-12"
 function monthKey(date = new Date()) {
     return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
+}
+
+// هل النظام بدا؟ (المقارنة بين "2026-12" و "2027-01" تخدم كنص لأن الصيغة ثابتة)
+function renewalActive(date = new Date()) {
+    return monthKey(date) >= RENEWAL_START_MONTH;
 }
 
 // نلقوا القاعدة اللي تنطبق على الرقم (أو null لو ما فيش)
@@ -192,6 +200,7 @@ function deleteDayThisMonth(phone, today = new Date()) {
 }
 
 function isRenewed(customer, phone) {
+    if (!renewalActive()) return true; // قبل بداية النظام كل الشرائح تحسب مجددة
     return (customer.renewals || {})[phone] === monthKey();
 }
 
@@ -240,6 +249,7 @@ function renewPhone(customerId, phone) {
   ملاحظة: نستعملو نفس منطق deletePhone/deleteCustomer لكن بدون رسالة تأكيد
 */
 function runAutoDelete(today = new Date()) {
+    if (!renewalActive(today)) return null; // النظام لسه ما بداش
     const day = today.getDate();
     const removedPhones = [];
     const removedCustomers = [];
@@ -1283,7 +1293,8 @@ function initSettings() {
     if (rulesBox) {
         rulesBox.innerHTML = RENEWAL_RULES.map(r => `
             <li><span dir="ltr">${r.prefixes.join(" / ")}</span> ← تنمسح يوم <b>${r.deleteDay}</b> لو ما تجددتش</li>`).join("")
-            + `<li class="muted">باقي الأرقام: يطلعلها زر التجديد، لكن ما تنمسحش أوتوماتيك</li>`;
+            + `<li class="muted">باقي الأرقام: يطلعلها زر التجديد، لكن ما تنمسحش أوتوماتيك</li>`
+            + `<li class="muted">النظام يبدا يخدم من يوم 1 — ${RENEWAL_START_MONTH}</li>`;
     }
 
     const stats = () => {
